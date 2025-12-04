@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}QR-генератор{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f5f5f5; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        header { margin-bottom: 20px; }
+        nav a { margin-right: 10px; text-decoration: none; color: #2563eb; }
+        .card { background: #fff; padding: 20px; border-radius: 8px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        label { display: block; margin-top: 10px; }
+        input, button { margin-top: 5px; padding: 6px 10px; }
+        img { max-width: 300px; height: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 8px; font-size: 14px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Веб-приложение для генерации QR-кодов</h1>
+        <nav>
+            <a href="{% url 'qrapp:qr-generate' %}">Главная</a>
+            <a href="{% url 'qrapp:qr-history' %}">История</a>
+        </nav>
+    </header>
+
+    <div class="card">
+        {% block content %}{% endblock %}
+    </div>
+</div>
+</body>
+</html>

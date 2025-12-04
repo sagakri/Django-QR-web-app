@@ -1,0 +1,12 @@
+{% extends 'qrapp/base.html' %}
+
+{% block title %}Генерация QR{% endblock %}
+
+{% block content %}
+<h2>Создать новый QR-код</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Сгенерировать</button>
+</form>
+{% endblock %}
